@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>م. عبدالرحمن نبيل خشافة | المنصة الرقمية والمحفظة الهندسية والمدونة التقنية</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" />
+  <style>
+    :root {
+      --bg-primary: #050814;
+      --bg-secondary: #0c1226;
+      --bg-glass: rgba(15, 23, 42, 0.72);
+      --border-glass: rgba(99, 102, 241, 0.24);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #6366f1;
+      --accent-secondary: #06b6d4;
+      --accent-gold: #f59e0b;
+    }
+    body.theme-pearl {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-glass: rgba(255, 255, 255, 0.88);
+      --border-glass: rgba(99, 102, 241, 0.22);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-primary: #4f46e5;
+      --accent-secondary: #0284c7;
+      --accent-gold: #d97706;
+    }
+    body.theme-emerald {
+      --bg-primary: #041311;
+      --bg-secondary: #08201d;
+      --bg-glass: rgba(6, 36, 31, 0.76);
+      --border-glass: rgba(16, 185, 129, 0.28);
+      --text-primary: #ecfdf5;
+      --text-secondary: #a7f3d0;
+      --accent-primary: #10b981;
+      --accent-secondary: #14b8a6;
+      --accent-gold: #fbbf24;
+    }
+    body {
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .aurora-backdrop {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.18), transparent 36%),
+        radial-gradient(circle at 86% 12%, rgba(6, 182, 212, 0.16), transparent 34%),
+        radial-gradient(circle at 50% 82%, rgba(245, 158, 11, 0.11), transparent 40%);
+    }
+    .glass-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-secondary);
+      box-shadow: 0 20px 40px -15px rgba(6, 182, 212, 0.22);
+    }
+    .glass-panel {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+    }
+    .hero-mesh {
+      background: linear-gradient(135deg, rgba(30, 27, 75, 0.92) 0%, rgba(15, 23, 42, 0.94) 50%, rgba(8, 51, 68, 0.92) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+    .gradient-badge {
+      background: linear-gradient(90deg, #6366f1 0%, #06b6d4 100%);
+    }
+    .text-gradient {
+      background: linear-gradient(90deg, #38bdf8 0%, #818cf8 55%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .muted-txt {
+      color: var(--text-secondary);
+    }
+    .input-modern {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-glass);
+      color: var(--text-primary);
+    }
+    .input-modern:focus {
+      outline: none;
+      border-color: var(--accent-secondary);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .glass-card, .glass-panel { background: #ffffff !important; border: 1px solid #cbd5e1 !important; color: #000000 !important; }
+    }
+  </style>
+</head>
+<body id="akBody" class="aurora-backdrop min-h-screen flex flex-col">
+
+  <!-- Top Reading Progress Indicator -->
+  <div class="fixed top-0 right-0 left-0 h-1 bg-indigo-950/30 z-50 no-print">
+    <div id="topProgress" class="h-full gradient-badge transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <!-- Top Executive Status Ribbon -->
+  <div class="bg-slate-950/90 text-slate-300 text-xs py-2 px-4 border-b border-indigo-500/20 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-cyan-300 border border-cyan-500/30 font-bold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span>البوابة الرسمية | م. عبدالرحمن نبيل خشافة</span>
+        </span>
+        <span id="liveClockDisplay" class="hidden md:inline text-slate-400 mono"></span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="cmdPaletteTrigger" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-bold flex items-center gap-1.5 transition" title="البحث السريع">
+          <span>🔍 بحث سريع</span>
+          <kbd class="mono text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400">Ctrl+K</kbd>
+        </button>
+        <select id="themePicker" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-amber-300 font-bold text-xs cursor-pointer">
+          <option value="aurora">🌌 ثيم الشفق الليلي (Aurora)</option>
+          <option value="emerald">💎 ثيم الزمرد الملكي (Emerald)</option>
+          <option value="pearl">☀️ ثيم اللؤلؤ النهاري (Pearl)</option>
+        </select>
+        <span id="sessionRoleBadge" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 font-bold">وضع الزائر</span>
+        <button type="button" id="cmsOpenBtn" class="px-3 py-1 rounded-lg gradient-badge text-white font-black shadow hover:opacity-90 transition">
+          ⚙️ استوديو الإدارة (CMS)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Glass Header Navigation -->
+  <header class="sticky top-2 z-40 px-4 sm:px-6 lg:px-8 mt-2 no-print">
+    <div class="max-w-7xl mx-auto glass-panel rounded-2xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4 shadow-xl">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl gradient-badge text-white font-black text-lg flex items-center justify-center shadow-lg border border-white/20">
+          ع.خ
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 id="brandOwnerName" class="font-black text-base sm:text-lg tracking-tight">م. عبدالرحمن نبيل خشافة</h1>
+            <span class="text-cyan-400 text-sm" title="مهندس برمجيات ومطور أنظمة موثق">✔</span>
+          </div>
+          <p id="brandOwnerTitle" class="muted-txt text-[11px] sm:text-xs font-semibold">هندسة البرمجيات، تطبيقات Flutter، أنظمة .NET 8، والذكاء الاصطناعي المحلي (RAG)</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Pills -->
+      <nav class="hidden lg:flex items-center gap-1">
+        <button type="button" data-route="home" class="route-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black gradient-badge text-white shadow">⚡ الرئيسية</button>
+        <button type="button" data-route="projects" class="route-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold hover:bg-indigo-500/15 transition">🚀 المشاريع الهندسية</button>
+        <button type="button" data-route="articles" class="route-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold hover:bg-indigo-500/15 transition">📚 المدونة والأبحاث</button>
+        <button type="button" data-route="ailab" class="route-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold hover:bg-indigo-500/15 transition">🧠 مختبر الذكاء والمعماريات</button>
+        <button type="button" data-route="resume" class="route-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold hover:bg-indigo-500/15 transition">🧬 السيرة والمهارات</button>
+        <button type="button" data-route="contact" class="route-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold hover:bg-indigo-500/15 transition">📬 تواصل معي</button>
+        <button type="button" data-route="cms" id="cmsRouteTab" class="route-btn hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-amber-500 text-slate-950 transition">🎛️ لوحة التحكم</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="bookmarksModalTrigger" class="px-3 py-1.5 rounded-xl glass-card text-xs font-bold flex items-center gap-1.5">
+          <span>🔖 المحفوظات</span>
+          <span id="bookmarksCounter" class="px-1.5 py-0.2 rounded-full bg-cyan-500 text-slate-950 font-black text-xs">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Responsive Nav -->
+    <div class="lg:hidden max-w-7xl mx-auto mt-2 glass-panel rounded-xl px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
+      <button type="button" data-route="home" class="route-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-black gradient-badge text-white">⚡ الرئيسية</button>
+      <button type="button" data-route="projects" class="route-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold">🚀 المشاريع</button>
+      <button type="button" data-route="articles" class="route-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold">📚 المدونة</button>
+      <button type="button" data-route="ailab" class="route-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold">🧠 مختبر AI</button>
+      <button type="button" data-route="resume" class="route-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold">🧬 السيرة</button>
+      <button type="button" data-route="contact" class="route-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold">📬 تواصل</button>
+      <button type="button" data-route="cms" id="cmsRouteTabMobile" class="route-btn hidden shrink-0 px-3 py-1.5 rounded-lg text-xs font-black bg-amber-500 text-slate-950">🎛️ الإدارة</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- ROUTE 1: HOME (EXECUTIVE SHOWCASE) -->
+    <section id="route-home" class="route-section space-y-10">
+      <!-- Flagship Hero Banner -->
+      <div class="hero-mesh rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-2xl relative overflow-hidden">
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/20 border border-cyan-400/30 text-cyan-300 text-xs font-bold">
+              <span>✨ مهندس برمجيات وباحث في النماذج اللغوية المحلية (Offline-First AI & RAG)</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-black leading-tight">
+              <span id="heroMainName">عبدالرحمن نبيل خشافة</span>
+              <span class="block text-xl sm:text-2xl font-extrabold text-gradient mt-2" id="heroTagline">
+                بناء تطبيقات المستقبل بين قوة الأداء المحلي، الأنظمة السحابية، والذكاء الاصطناعي
+              </span>
+            </h2>
+            <p id="heroIntroText" class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+              مرحباً بك في منصتي الرقمية ومدونتي الهندسية. هنا أشارك أبحاثي ومشاريعي الفعلية في تطوير تطبيقات الموبايل متعددة المنصات (Flutter & Dart)، أنظمة سطح المكتب عالية الأداء (C# .NET 8 WPF)، وتكامل الذكاء الاصطناعي المحلي (llama.cpp / GGUF / Hybrid RAG)، إلى جانب حلول الحوسبة السحابية.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" data-go="projects" class="px-6 py-3 rounded-2xl gradient-badge hover:opacity-95 text-white font-black text-xs sm:text-sm shadow-lg transition flex items-center gap-2">
+                <span>🚀 استكشاف المشاريع الرائدة</span>
+                <span>←</span>
+              </button>
+              <button type="button" data-go="articles" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm transition">
+                📖 قراءة الأبحاث والمقالات
+              </button>
+              <button type="button" data-go="ailab" class="px-5 py-3 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 font-bold text-xs sm:text-sm transition">
+                🧠 مختبر MEDIQ AI & ADB
+              </button>
+            </div>
+
+            <!-- Live Tech Badges -->
+            <div class="pt-3 flex flex-wrap items-center gap-2 text-xs mono">
+              <span class="px-3 py-1 rounded-lg bg-slate-900/80 border border-indigo-500/30 text-cyan-300">Flutter & Riverpod MVVM</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-900/80 border border-indigo-500/30 text-indigo-300">C# .NET 8 WPF</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-900/80 border border-indigo-500/30 text-amber-300">Local LLM (llama.cpp / GGUF)</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-900/80 border border-indigo-500/30 text-emerald-300">SQLite FTS5 + Vector RAG</span>
+            </div>
+          </div>
+
+          <!-- Interactive Executive Identity Card & Radar -->
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <div class="bg-slate-900/85 backdrop-blur-xl border border-indigo-500/30 rounded-3xl p-6 space-y-4 shadow-2xl">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-14 h-14 rounded-2xl gradient-badge text-white font-black text-2xl flex items-center justify-center shadow-md">
+                    AK
+                  </div>
+                  <div>
+                    <div class="font-black text-base text-white">Abdulrhman N. Khushafa</div>
+                    <div class="mono text-xs text-cyan-400">@abdulrhmankhushafa-spec</div>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">متاح للمشاريع</span>
+              </div>
+
+              <!-- 4 Key Metrics Grid -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                <div class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
+                  <div id="metricProjects" class="mono text-xl font-black text-cyan-400">6</div>
+                  <div class="text-[11px] text-slate-400">مشاريع نوعية</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
+                  <div id="metricArticles" class="mono text-xl font-black text-indigo-400">4</div>
+                  <div class="text-[11px] text-slate-400">أبحاث ومقالات</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
+                  <div id="metricViews" class="mono text-xl font-black text-amber-400">0</div>
+                  <div class="text-[11px] text-slate-400">قراءة وتفاعل</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
+                  <div class="mono text-xl font-black text-emerald-400">9+</div>
+                  <div class="text-[11px] text-slate-400">مستودعات GitHub</div>
+                </div>
+              </div>
+
+              <!-- Direct Quick Links -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs">
+                <a id="cardGithubLink" href="https://github.com/abdulrhmankhushafa-spec" target="_blank" rel="noopener" class="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-indigo-600 text-center font-bold transition">
+                  🔗 حساب GitHub الرسمي ↗
+                </a>
+                <button type="button" data-go="contact" class="py-2 px-4 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/30 font-bold transition">
+                  📱 779020100
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Flagship Engineering Projects -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-2xl font-black flex items-center gap-2">
+              <span>🚀</span>
+              <span>أبرز المشاريع والأنظمة الهندسية المطورة</span>
+            </h3>
+            <p class="muted-txt text-xs sm:text-sm">أنظمة حقيقية تجمع بين الذكاء الاصطناعي المحلي، تطبيقات سطح المكتب، والمنصات السحابية</p>
+          </div>
+          <button type="button" data-go="projects" class="text-cyan-400 hover:underline font-bold text-sm">استعراض كافة المشاريع (6) ←</button>
+        </div>
+        <div id="homeProjectsShowcase" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- Interactive Radar Chart + Latest Technical Articles -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Engineering Radar Chart -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <span class="mono text-xs text-cyan-400 font-bold">ENGINEERING_COMPETENCY_RADAR</span>
+            <h3 class="text-xl font-black mt-1">📊 التوزيع الهندسي للمهارات التقنية</h3>
+            <p class="muted-txt text-xs">توازن المهارات بين تطوير الموبايل، أنظمة سطح المكتب، الذكاء الاصطناعي، والسحابة</p>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="skillsRadarCanvas"></canvas>
+          </div>
+          <button type="button" data-go="resume" class="w-full py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/30 text-xs font-bold transition">
+            🧬 استعراض السيرة الذاتية وتفاصيل المهارات ←
+          </button>
+        </div>
+
+        <!-- Latest Deep-Dive Blog Posts -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="mono text-xs text-amber-400 font-bold">TECHNICAL_RESEARCH_LOG</span>
+              <h3 class="text-xl font-black mt-1">📚 أحدث الأبحاث والمقالات التقنية</h3>
+            </div>
+            <button type="button" data-go="articles" class="text-xs font-bold text-cyan-400 hover:underline">كل المقالات ←</button>
+          </div>
+          <div id="homeArticlesList" class="space-y-3.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUTE 2: ENGINEERING PROJECTS PORTFOLIO -->
+    <section id="route-projects" class="route-section hidden space-y-6">
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="mono text-xs text-cyan-400 font-bold">PORTFOLIO_REPOSITORY // ABDULRHMAN KHUSHAFA</span>
+          <h2 class="text-2xl sm:text-3xl font-black mt-1">🚀 المعرض الهندسي للمشاريع والأنظمة</h2>
+          <p class="muted-txt text-xs sm:text-sm">تصفح مشاريع الذكاء الاصطناعي، تطبيقات Flutter، أدوات .NET 8، والمنصات السحابية مع روابط المعاينة ومستودعات GitHub</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="filterProjects('all')" class="proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-black gradient-badge text-white">الكل</button>
+          <button type="button" onclick="filterProjects('AI & Flutter')" class="proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold glass-card">AI & Flutter</button>
+          <button type="button" onclick="filterProjects('Desktop .NET')" class="proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold glass-card">Desktop .NET 8</button>
+          <button type="button" onclick="filterProjects('Cloud & Web')" class="proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold glass-card">Cloud & Web</button>
+        </div>
+      </div>
+
+      <div id="allProjectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ROUTE 3: BLOG & TECHNICAL ARTICLES -->
+    <section id="route-articles" class="route-section hidden space-y-6">
+      <div class="glass-panel rounded-3xl p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="mono text-xs text-amber-400 font-bold">KNOWLEDGE_BASE & ARTICLES</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-1">📚 المدونة التقنية والأوراق البحثية</h2>
+            <p class="muted-txt text-xs sm:text-sm">مقالات معمقة في هندسة البرمجيات، النماذج اللغوية المحلية، أتمتة البناء، والحوسبة السحابية</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="blogSearchBox" type="text" placeholder="🔍 ابحث في المقالات والأبحاث..." class="input-modern px-4 py-2.5 rounded-xl text-xs sm:text-sm w-full sm:w-64" />
+            <select id="blogSortBox" class="input-modern px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold">
+              <option value="newest">الأحدث نشراً</option>
+              <option value="views">الأكثر قراءة</option>
+              <option value="likes">الأعلى تفاعلاً</option>
+            </select>
+          </div>
+        </div>
+        <div id="blogCatPills" class="flex flex-wrap gap-2 pt-1"></div>
+      </div>
+
+      <div id="blogGridContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ROUTE 4: INTERACTIVE AI & ARCHITECTURE LAB -->
+    <section id="route-ailab" class="route-section hidden space-y-8">
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-3">
+        <span class="mono text-xs text-cyan-400 font-bold">INTERACTIVE_ENGINEERING_SIMULATORS</span>
+        <h2 class="text-2xl sm:text-3xl font-black">🧠 مختبر المعماريات التفاعلي (MEDIQ AI & FastAndroidDataCopier)</h2>
+        <p class="muted-txt text-xs sm:text-sm max-w-3xl">
+          استكشف بشكل تفاعلي كيف تعمل أبرز الأنظمة التي طورتها: محاكي استرجاع المعرفة الطبية الهجين دون إنترنت (`MEDIQ AI Hybrid RAG`)، وحاسبة كفاءة تدفق البيانات المتوازي لأجهزة أندرويد (`tar.exe | adb exec-in`).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Simulator 1: MEDIQ AI Offline RAG Pipeline -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-indigo-500/20 pb-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 mono text-xs font-bold">SIMULATOR 01 // MEDIQ AI</span>
+              <h3 class="text-lg font-black mt-1">🔬 محاكي محرك البحث الطبي الهجين (Offline RAG + Safety Guardrails)</h3>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <label class="block text-xs font-bold">اختر استفساراً طبياً لاختبار خط المعالجة المحلي (Offline Pipeline):</label>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="runRagSimulation('symptom')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
+                🩺 تحليل أعراض ارتفاع السكر التراكمي
+              </button>
+              <button type="button" onclick="runRagSimulation('emergency')" class="px-3.5 py-2 rounded-xl bg-rose-600/80 hover:bg-rose-500 text-white text-xs font-bold transition">
+                🚨 اختبار فلتر الطوارئ (ألم صدر حاد)
+              </button>
+              <button type="button" onclick="runRagSimulation('drug')" class="px-3.5 py-2 rounded-xl bg-emerald-600/80 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                💊 البحث الدلالي في التداخلات الدوائية
+              </button>
+            </div>
+          </div>
+
+          <!-- Pipeline Step Visualization -->
+          <div id="ragSimulationOutput" class="p-4 rounded-2xl bg-slate-950/80 border border-indigo-500/30 space-y-3 text-xs leading-relaxed">
+            <div class="mono text-cyan-400 font-bold">// اضغط على أحد السيناريوهات أعلاه لمعاينة خط المعالجة في مشروع التخرج MEDIQ AI...</div>
+          </div>
+        </div>
+
+        <!-- Simulator 2: FastAndroidDataCopier Pro Throughput Calculator -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 space-y-5 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="border-b border-indigo-500/20 pb-3">
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 mono text-xs font-bold">SIMULATOR 02 // C# .NET 8 WPF</span>
+              <h3 class="text-lg font-black mt-1">⚡ حاسبة تدفق البيانات المتوازي (FastAndroidDataCopier Pro)</h3>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div>
+                <div class="flex justify-between font-bold mb-1">
+                  <span>حجم بيانات `/sdcard/Android/data/` (GB):</span>
+                  <span id="simSizeLabel" class="mono text-cyan-400">12 GB</span>
+                </div>
+                <input id="simSizeSlider" type="range" min="2" max="40" value="12" class="w-full accent-cyan-400 cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between font-bold mb-1">
+                  <span>عدد الهواتف المتصلة بالتوازي (USB/ADB):</span>
+                  <span id="simDevicesLabel" class="mono text-amber-400">4 أجهزة</span>
+                </div>
+                <input id="simDevicesSlider" type="range" min="1" max="12" value="4" class="w-full accent-amber-400 cursor-pointer" />
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-950/80 border border-indigo-500/30 space-y-2.5 text-xs">
+              <div class="flex justify-between">
+                <span class="muted-txt">الطريقة التقليدية (Sequential ADB Push):</span>
+                <span id="simOldTime" class="mono font-bold text-rose-400">48 دقيقة</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="muted-txt">بث `tar.exe | adb exec-in` المتوازي:</span>
+                <span id="simNewTime" class="mono font-black text-emerald-400">7.5 دقيقة</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="muted-txt">المساحة المؤقتة المستهلكة على الهاتف:</span>
+                <span class="mono font-bold text-cyan-400">0 MB (Zero Temp Storage)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-[11px] muted-txt border-t border-indigo-500/20 pt-3">
+            * يدعم البرنامج استئناف النقل الذكي (`Smart Resume`) عبر أوامر `stat` و `dd seek=... conv=notrunc` للملفات الأكبر من 8MB.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUTE 5: RESUME & ENGINEERING CV -->
+    <section id="route-resume" class="route-section hidden space-y-6">
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-indigo-500/20 pb-6">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl gradient-badge text-white font-black text-2xl flex items-center justify-center shadow-lg">
+              ع.خ
+            </div>
+            <div>
+              <span class="mono text-xs text-cyan-400 font-bold">CURRICULUM VITAE // SOFTWARE ENGINEER</span>
+              <h2 id="cvNameHeader" class="text-2xl sm:text-3xl font-black">م. عبدالرحمن نبيل خشافة</h2>
+              <p id="cvTitleHeader" class="text-xs sm:text-sm font-bold text-amber-400 mt-0.5"></p>
+            </div>
+          </div>
+          <button type="button" onclick="window.print()" class="no-print px-5 py-2.5 rounded-xl gradient-badge text-white font-black text-xs sm:text-sm shadow transition">
+            🖨️ طباعة السيرة الذاتية الرسمية (PDF)
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-lg font-black text-cyan-400">نبذة هندسية ومهنية</h3>
+          <p id="cvDetailedBio" class="muted-txt text-sm sm:text-base leading-relaxed"></p>
+        </div>
+
+        <!-- Timeline & Skills Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2">
+          <div class="lg:col-span-6 space-y-4">
+            <h3 class="text-lg font-black text-amber-400">⚡ المهارات التقنية والهندسية</h3>
+            <div id="cvSkillsBars" class="space-y-3.5"></div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-4">
+            <h3 class="text-lg font-black text-cyan-400">🏆 المحطات الأكاديمية والمشاريع المحورية</h3>
+            <div class="space-y-3 text-xs sm:text-sm">
+              <div class="glass-card p-4 rounded-2xl space-y-1">
+                <div class="flex justify-between font-black text-indigo-300">
+                  <span>مشروع التخرج: نظام المحادثة الطبي الذكي (MEDIQ AI)</span>
+                  <span class="mono text-xs text-cyan-400">2026</span>
+                </div>
+                <p class="muted-txt text-xs leading-relaxed">
+                  تصميم وتطوير مساعد طبي يعمل دون إنترنت باستخدام Flutter (`MVVM` + `Riverpod`) مع تشغيل محلي للنماذج اللغوية (`llama.cpp` / `GGUF`) وبحث هجين (`SQLite FTS5` + Vector Cosine Similarity) وطبقة أمان طبية.
+                </p>
+              </div>
+
+              <div class="glass-card p-4 rounded-2xl space-y-1">
+                <div class="flex justify-between font-black text-indigo-300">
+                  <span>تطوير نظام FastAndroidDataCopier Pro Edition</span>
+                  <span class="mono text-xs text-amber-400">C# .NET 8 WPF</span>
+                </div>
+                <p class="muted-txt text-xs leading-relaxed">
+                  بناء أداة سطح مكتب احترافية لنقل البيانات الضخمة بالتوازي إلى عدة هواتف أندرويد عبر بث `tar.exe` المباشر مع ميزة الاستئناف الذكي (`Smart Resume`) وبناء تلقائي عبر GitHub Actions.
+                </p>
+              </div>
+
+              <div class="glass-card p-4 rounded-2xl space-y-1">
+                <div class="flex justify-between font-black text-indigo-300">
+                  <span>منصات الحوسبة السحابية (أكاديمية إتقان & رعاية كلاود)</span>
+                  <span class="mono text-xs text-emerald-400">Cloud & Web</span>
+                </div>
+                <p class="muted-txt text-xs leading-relaxed">
+                  تطوير ونشر بوابات رقمية سحابية متكاملة مع عزل الصلاحيات (`RBAC`)، إصدار الشهادات والتحقق الرقمي، وإعدادات النشر السحابي المستمر على GitHub Pages و Vercel.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUTE 6: DIRECT CONTACT -->
+    <section id="route-contact" class="route-section hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-6 space-y-4">
+          <span class="mono text-xs text-cyan-400 font-bold">DIRECT_COMMUNICATION_CHANNEL</span>
+          <h2 class="text-2xl font-black">📬 تواصل مع م. عبدالرحمن نبيل خشافة</h2>
+          <p class="muted-txt text-xs sm:text-sm leading-relaxed">
+            يسعدني تواصلكم لمناقشة المشاريع البرمجية، تطوير تطبيقات الموبايل وسطح المكتب، أو الاستشارات في مجال الذكاء الاصطناعي والأنظمة السحابية.
+          </p>
+          <div id="contactInfoCards" class="space-y-3 pt-2 text-xs sm:text-sm"></div>
+        </div>
+
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-6 space-y-4">
+          <h3 class="text-lg font-black text-cyan-400">✍️ إرسال رسالة مباشرة</h3>
+          <form id="akContactForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">الاسم الكامل *</label>
+                <input id="akSenderName" type="text" required placeholder="أدخل اسمك الكريم..." class="input-modern w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">البريد الإلكتروني أو رقم الهاتف *</label>
+                <input id="akSenderContact" type="text" required placeholder="example@domain.com / 77xxxxxxx" class="input-modern w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">موضوع الرسالة *</label>
+              <input id="akMsgSubject" type="text" required placeholder="تطوير تطبيق / استشارة تقنية / تعاون بحثي" class="input-modern w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">تفاصيل الرسالة *</label>
+              <textarea id="akMsgBody" rows="4" required placeholder="اكتب تفاصيل رسالتك هنا..." class="input-modern w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm"></textarea>
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-xl gradient-badge text-white font-black text-xs sm:text-sm shadow-lg transition">
+              📨 إرسال الرسالة الآن
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUTE 7: EXECUTIVE CMS STUDIO -->
+    <section id="route-cms" class="route-section hidden space-y-6">
+      <div class="hero-mesh rounded-3xl p-6 text-white flex flex-wrap items-center justify-between gap-4 shadow-xl">
+        <div>
+          <span class="mono text-xs text-amber-300 font-bold">ADMINISTRATION_STUDIO // FULL_CONTROL</span>
+          <h2 class="text-2xl font-black mt-0.5">🎛️ استوديو إدارة منصة م. عبدالرحمن نبيل خشافة</h2>
+          <p class="text-xs text-slate-300">إدارة فورية للمقالات، المشاريع الهندسية، المهارات، بيانات السيرة الذاتية، والنسخ الاحتياطي JSON</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="akExportBtn" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">
+            📥 تصدير قاعدة البيانات (JSON)
+          </button>
+          <label class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black cursor-pointer transition">
+            📤 استيراد بيانات (JSON)
+            <input id="akImportInput" type="file" accept=".json" class="hidden" />
+          </label>
+          <button type="button" id="akLockBtn" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
+            🔒 قفل الاستوديو
+          </button>
+        </div>
+      </div>
+
+      <!-- CMS Navigation Sub-tabs -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-cmspane="articles" class="ak-cms-tab px-4 py-2 rounded-xl text-xs font-black gradient-badge text-white">📝 إدارة المقالات والأبحاث</button>
+        <button type="button" data-cmspane="projects" class="ak-cms-tab px-4 py-2 rounded-xl text-xs font-bold glass-card">🚀 إدارة المشاريع الهندسية</button>
+        <button type="button" data-cmspane="profile" class="ak-cms-tab px-4 py-2 rounded-xl text-xs font-bold glass-card">👤 الهوية والسيرة الذاتية</button>
+        <button type="button" data-cmspane="skills" class="ak-cms-tab px-4 py-2 rounded-xl text-xs font-bold glass-card">⚡ إدارة المهارات والرادار</button>
+        <button type="button" data-cmspane="inbox" class="ak-cms-tab px-4 py-2 rounded-xl text-xs font-bold glass-card">📬 صندوق الرسائل (<span id="akInboxCount">0</span>)</button>
+      </div>
+
+      <!-- CMS PANE 1: ARTICLES -->
+      <div id="cmspane-articles" class="ak-cms-box grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-6 space-y-3.5">
+          <h3 id="akPostFormTitle" class="text-base font-black text-cyan-400">➕ نشر مقال أو بحث تقني جديد</h3>
+          <form id="akPostForm" class="space-y-3">
+            <input id="akEditPostId" type="hidden" value="" />
+            <div>
+              <label class="block text-xs font-bold mb-1">عنوان المقال *</label>
+              <input id="akPostTitle" type="text" required class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold mb-1">التصنيف *</label>
+                <input id="akPostCat" type="text" required placeholder="الذكاء الاصطناعي" class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">دقائق القراءة</label>
+                <input id="akPostTime" type="number" min="1" value="6" class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">ملخص المقال *</label>
+              <textarea id="akPostExcerpt" rows="2" required class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">المحتوى التفصيلي *</label>
+              <textarea id="akPostContent" rows="6" required class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">الوسوم (مفصولة بفاصلة)</label>
+              <input id="akPostTags" type="text" placeholder="Flutter, RAG, .NET 8, Cloud" class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button type="submit" class="flex-1 py-2.5 rounded-xl gradient-badge text-white font-black text-xs">💾 حفظ ونشر المقال</button>
+              <button type="button" id="akCancelPostEdit" class="px-4 py-2.5 rounded-xl glass-card text-xs font-bold">إلغاء</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-6 space-y-3">
+          <h3 class="text-base font-black">📋 قائمة المقالات المنشورة</h3>
+          <div id="akAdminPostsList" class="space-y-2.5 max-h-[520px] overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- CMS PANE 2: PROJECTS -->
+      <div id="cmspane-projects" class="ak-cms-box hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-6 space-y-3">
+          <h3 class="text-base font-black text-cyan-400">➕ إضافة مشروع هندسي جديد</h3>
+          <form id="akProjectForm" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">اسم المشروع *</label>
+              <input id="akProjTitle" type="text" required class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold mb-1">المجال *</label>
+                <select id="akProjDomain" class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-bold">
+                  <option value="AI & Flutter">AI & Flutter</option>
+                  <option value="Desktop .NET">Desktop .NET</option>
+                  <option value="Cloud & Web">Cloud & Web</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">التقنيات *</label>
+                <input id="akProjTech" type="text" required placeholder="Flutter, SQLite, C#" class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">وصف المشروع وأهم المزايا *</label>
+              <textarea id="akProjDesc" rows="3" required class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm"></textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold mb-1">رابط GitHub</label>
+                <input id="akProjRepo" type="text" placeholder="https://github.com/..." class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">رابط المعاينة المباشرة</label>
+                <input id="akProjLive" type="text" placeholder="https://..." class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl gradient-badge text-white font-black text-xs">💾 إدراج المشروع في المعرض</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-6 space-y-3">
+          <h3 class="text-base font-black">📋 المشاريع الهندسية المسجلة</h3>
+          <div id="akAdminProjectsList" class="space-y-2.5 max-h-[520px] overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- CMS PANE 3: PROFILE -->
+      <div id="cmspane-profile" class="ak-cms-box hidden glass-panel rounded-3xl p-6 space-y-4">
+        <h3 class="text-base font-black text-amber-400">👤 تحديث البيانات الشخصية ومعلومات التواصل</h3>
+        <form id="akProfileForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold mb-1">الاسم الكامل *</label>
+            <input id="akProfName" type="text" required class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">العنوان الهندسي / التخصص *</label>
+            <input id="akProfTitle" type="text" required class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold mb-1">النبذة التعريفية في الواجهة الرئيسية *</label>
+            <textarea id="akProfShortBio" rows="2" required class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm"></textarea>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold mb-1">السيرة الذاتية التفصيلية *</label>
+            <textarea id="akProfLongBio" rows="4" required class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">البريد الإلكتروني الرسمي</label>
+            <input id="akProfEmail" type="email" class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">رقم الهاتف / واتساب</label>
+            <input id="akProfPhone" type="text" class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">الموقع الجغرافي</label>
+            <input id="akProfLocation" type="text" class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">رمز الحماية لاستوديو الإدارة (PIN)</label>
+            <input id="akProfPin" type="text" required class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
+          </div>
+          <div class="md:col-span-2">
+            <button type="submit" class="px-6 py-2.5 rounded-xl gradient-badge text-white font-black text-xs sm:text-sm">
+              💾 حفظ وتحديث الهوية الرقمية
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- CMS PANE 4: SKILLS -->
+      <div id="cmspane-skills" class="ak-cms-box hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-6 space-y-3">
+          <h3 class="text-base font-black text-cyan-400">➕ إضافة مهارة تقنية جديدة</h3>
+          <form id="akSkillForm" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">اسم المهارة / التقنية *</label>
+              <input id="akSkillName" type="text" required class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">مستوى الإتقان (%) *</label>
+              <input id="akSkillLevel" type="number" min="10" max="100" value="95" required class="input-modern w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl gradient-badge text-white font-black text-xs">💾 إضافة المهارة وتحديث الرادار</button>
+          </form>
+        </div>
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-6 space-y-3">
+          <h3 class="text-base font-black">📋 قائمة المهارات</h3>
+          <div id="akAdminSkillsList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- CMS PANE 5: INBOX -->
+      <div id="cmspane-inbox" class="ak-cms-box hidden glass-panel rounded-3xl p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-black">📬 الرسائل والاستشارات الواردة</h3>
+          <button type="button" id="akResetDefaultsBtn" class="text-xs text-rose-400 hover:underline font-bold">🔄 استعادة البيانات الافتراضية</button>
+        </div>
+        <div id="akAdminInboxList" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Quick Command Palette Modal (Ctrl+K) -->
+  <div id="cmdPaletteModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-start justify-center pt-20 p-4">
+    <div class="glass-panel rounded-3xl max-w-xl w-full p-5 space-y-4 shadow-2xl border border-cyan-500/40">
+      <div class="flex items-center justify-between gap-2 border-b border-indigo-500/20 pb-3">
+        <input id="cmdSearchInput" type="text" placeholder="⚡ ابحث فوراً في المشاريع، المقالات، أو المهارات..." class="input-modern w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm" />
+        <button type="button" id="closeCmdPaletteBtn" class="px-3 py-2 rounded-xl glass-card text-xs font-bold">ESC</button>
+      </div>
+      <div id="cmdResultsList" class="space-y-2 max-h-80 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Article Reader Modal -->
+  <div id="akArticleModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-10 space-y-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-indigo-500/20 pb-4">
+        <div>
+          <span id="akModalCat" class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold mono"></span>
+          <h2 id="akModalTitle" class="text-xl sm:text-3xl font-black mt-2 leading-snug"></h2>
+          <div id="akModalMeta" class="muted-txt text-xs mt-1 mono"></div>
+        </div>
+        <button type="button" id="closeAkArticleBtn" class="w-9 h-9 rounded-xl glass-card font-black">✕</button>
+      </div>
+      <div id="akModalBody" class="text-sm sm:text-base leading-relaxed whitespace-pre-line"></div>
+      <div id="akModalTags" class="flex flex-wrap gap-2 pt-2"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-indigo-500/20">
+        <div class="flex items-center gap-2">
+          <button type="button" id="akModalLikeBtn" class="px-4 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold text-xs">
+            ❤️ أعجبني (<span id="akModalLikes">0</span>)
+          </button>
+          <button type="button" id="akModalSaveBtn" class="px-4 py-2 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-bold text-xs">
+            🔖 حفظ المقال
+          </button>
+        </div>
+        <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl glass-card text-xs font-bold">🖨️ طباعة المقال</button>
+      </div>
+
+      <!-- Article Comments -->
+      <div class="pt-4 border-t border-indigo-500/20 space-y-3">
+        <h4 class="font-black text-sm text-amber-400">💬 المناقشات والتعليقات العلمية</h4>
+        <div id="akModalComments" class="space-y-2.5"></div>
+        <form id="akModalCommentForm" class="flex flex-col sm:flex-row gap-2">
+          <input id="akCommentAuthor" type="text" required placeholder="الاسم الكريم..." class="input-modern px-3 py-2 rounded-xl text-xs sm:w-44" />
+          <input id="akCommentText" type="text" required placeholder="أضف تعليقك أو سؤالك التقني..." class="input-modern flex-1 px-3 py-2 rounded-xl text-xs" />
+          <button type="submit" class="px-4 py-2 rounded-xl gradient-badge text-white font-black text-xs">نشر التعليق</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin PIN Auth Modal (No default PIN hint shown) -->
+  <div id="akAuthModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 space-y-4 text-center shadow-2xl border border-indigo-500/40">
+      <div class="w-14 h-14 mx-auto rounded-2xl gradient-badge text-white flex items-center justify-center text-2xl shadow-lg">🔐</div>
+      <h3 class="text-xl font-black">الدخول إلى استوديو الإدارة (CMS)</h3>
+      <p class="muted-txt text-xs">أدخل رمز الحماية الخاص بالمهندس عبدالرحمن نبيل خشافة لفتح صلاحيات التحرير الكاملة</p>
+      <form id="akAuthForm" class="space-y-3">
+        <input id="akPinInput" type="password" required placeholder="••••" class="input-modern w-full px-4 py-2.5 rounded-xl text-center mono font-bold tracking-widest" />
+        <div class="flex gap-2">
+          <button type="submit" class="flex-1 py-2.5 rounded-xl gradient-badge text-white font-black text-xs sm:text-sm">تفعيل الصلاحيات</button>
+          <button type="button" id="closeAkAuthBtn" class="px-4 py-2.5 rounded-xl glass-card text-xs font-bold">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bookmarks Modal -->
+  <div id="akBookmarksModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-indigo-500/20 pb-3">
+        <h3 class="font-black text-base">🔖 قائمة المقالات والأبحاث المحفوظة</h3>
+        <button type="button" id="closeAkBookmarksBtn" class="w-8 h-8 rounded-xl glass-card font-bold">✕</button>
+      </div>
+      <div id="akBookmarksList" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="akToast" class="fixed bottom-5 left-5 z-50 hidden px-5 py-3 rounded-2xl gradient-badge text-white font-black text-xs sm:text-sm shadow-2xl"></div>
+
+  <!-- Executive Footer -->
+  <footer class="mt-14 border-t border-indigo-500/20 bg-slate-950/90 text-slate-400 py-8 px-4 text-xs sm:text-sm no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-black text-white" id="footerNameText">م. عبدالرحمن نبيل خشافة</span>
+        <span>— جميع الحقوق محفوظة © 2026 | هاتف: <b class="text-cyan-400 mono">779020100</b></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 font-bold">
+        <button type="button" data-go="projects" class="hover:text-cyan-400">المشاريع الهندسية</button>
+        <button type="button" data-go="articles" class="hover:text-cyan-400">المدونة والأبحاث</button>
+        <button type="button" data-go="ailab" class="hover:text-cyan-400">مختبر الذكاء الاصطناعي</button>
+        <button type="button" id="footerCmsTrigger" class="text-amber-400 hover:underline">⚙️ استوديو الإدارة</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'abdulrhman_khushafa_flagship_cms_v1';
+
+    const DEFAULT_STATE = {
+      profile: {
+        name: 'م. عبدالرحمن نبيل خشافة',
+        title: 'هندسة البرمجيات، تطبيقات Flutter، أنظمة .NET 8، والذكاء الاصطناعي المحلي (RAG)',
+        shortBio: 'مرحباً بك في منصتي الرقمية ومدونتي الهندسية. هنا أشارك أبحاثي ومشاريعي الفعلية في تطوير تطبيقات الموبايل متعددة المنصات (Flutter & Dart)، أنظمة سطح المكتب عالية الأداء (C# .NET 8 WPF)، وتكامل الذكاء الاصطناعي المحلي (llama.cpp / GGUF / Hybrid RAG)، إلى جانب حلول الحوسبة السحابية.',
+        longBio: 'أنا عبدالرحمن نبيل خشافة، مطور برمجيات وباحث في تقنيات الذكاء الاصطناعي وتكنولوجيا المعلومات في الجمهورية اليمنية. أركز في مسيرتي الهندسية على بناء برمجيات عالية الاعتمادية تعمل بكفاءة حتى في البيئات محدودة الاتصال (Offline-First Systems)، بدءاً من تطوير المساعد الطبي الذكي (MEDIQ AI) بمحركات الاستدلال المحلية (llama.cpp) والبحث الهجين (SQLite FTS5 + Vector RAG)، مروراً بتطوير أداة نقل البيانات المتوازية لأجهزة أندرويد (FastAndroidDataCopier Pro) بلغة C# .NET 8 WPF، وصولاً إلى تصميم المنصات السحابية المتكاملة مثل أكاديمية إتقان الرقمية ومجمع رعاية الطبي.',
+        email: 'abdulrhmankhushafa@gmail.com',
+        phone: '779020100',
+        location: 'الجمهورية اليمنية',
+        github: 'https://github.com/abdulrhmankhushafa-spec',
+        pin: '2026'
+      },
+      projects: [
+        {
+          id: 'ak-proj-1',
+          title: 'MEDIQ AI — نظام المحادثة الطبي الذكي دون اتصال بالإنترنت',
+          domain: 'AI & Flutter',
+          tech: 'Flutter, Dart, Riverpod MVVM, llama.cpp (GGUF), SQLite FTS5 + Vector RAG',
+          desc: 'مشروع التخرج الرائد: مساعد طبي ذكي يعمل بالكامل دون إنترنت (Offline-First) بمعمارية MVVM، يدمج تشغيل النماذج اللغوية محلياً مع البحث الهجين الدلالي وطبقة حواجز أمان طبية (Medical Safety Guardrails) لفرز حالات الطوارئ وتوثيق المراجع.',
+          repo: 'https://github.com/abdulrhmankhushafa-spec/mediq_ai_modular_lib',
+          live: 'https://github.com/abdulrhmankhushafa-spec/offline-medical-assistant'
+        },
+        {
+          id: 'ak-proj-2',
+          title: 'FastAndroidDataCopier Pro Edition — أداة النقل المتوازي لبيانات أندرويد',
+          domain: 'Desktop .NET',
+          tech: 'C# .NET 8 WPF, ADB Protocol, Tar Streaming, GitHub Actions CI/CD',
+          desc: 'تطبيق سطح مكتب احترافي لنظام ويندوز يتيح نقل عشرات الآلاف من الملفات إلى مسار /sdcard/Android/data/ لعدة هواتف بالتوازي عبر بث tar.exe المباشر دون استهلاك مساحة مؤقتة، مع دعم الاستئناف الذكي (Smart Resume) عبر أوامر stat و dd.',
+          repo: 'https://github.com/abdulrhmankhushafa-spec/FastAndroidDataCopier-Pro',
+          live: 'https://github.com/abdulrhmankhushafa-spec/FastAndroidDataCopier-Pro'
+        },
+        {
+          id: 'ak-proj-3',
+          title: 'أكاديمية إتقان الرقمية (ItqanCloud LMS & Certification)',
+          domain: 'Cloud & Web',
+          tech: 'HTML5, TailwindCSS, Cloud RBAC, Digital Certificate Verification',
+          desc: 'منصة تدريب تقني سحابية متكاملة تشمل كتالوج الدورات، إصدار الفواتير الضريبية، مركز الاختبارات المعيارية الموقوتة، وبوابة التحقق الفوري من الشهادات الرقمية مع عزل الصلاحيات بين المتدرب والمدرب والإدارة.',
+          repo: 'https://github.com/abdulrhmankhushafa-spec/itqancloud',
+          live: 'https://abdulrhmankhushafa-spec.github.io/itqancloud/'
+        },
+        {
+          id: 'ak-proj-4',
+          title: 'مجمع رعاية الطبي التخصصي (ReayaCloud Healthcare Portal)',
+          domain: 'Cloud & Web',
+          tech: 'Cloud Architecture, Responsive Web UI, Patient & Lab Workflows',
+          desc: 'بوابة إلكترونية صحية سحابية متكاملة لحجز المواعيد الطبية، متابعة طابور الانتظار اللحظي، الفحص الذكي للأعراض والمؤشرات الحيوية (BMI / السكر)، والصيدلية الإلكترونية.',
+          repo: 'https://github.com/abdulrhmankhushafa-spec/reayacloud',
+          live: 'https://abdulrhmankhushafa-spec.github.io/reayacloud/'
+        },
+        {
+          id: 'ak-proj-5',
+          title: 'نظام نقاط البيع وإدارة معارض العطور (Perfume Exhibition POS)',
+          domain: 'Cloud & Web',
+          tech: 'JavaScript ES6, POS Engine, Inventory & Thermal Invoicing',
+          desc: 'منظومة محاسبية ونقاط بيع سريعة مخصصة لمعارض العطور والمبيعات المباشرة، تدعم إدارة المخزون، الفوترة الفورية، والتقارير المالية.',
+          repo: 'https://github.com/abdulrhmankhushafa-spec/perfume-exhibition-pos',
+          live: 'https://perfume-exhibition-pos.vercel.app'
+        },
+        {
+          id: 'ak-proj-6',
+          title: 'نظام المحاسب المرن وصندوق الجمارك (Soft Accountant & Cashbox)',
+          domain: 'Desktop .NET',
+          tech: 'C# .NET, Financial Ledger, SQLite / SQL Server',
+          desc: 'حلول برمجية محاسبية لإدارة الصناديق المالية، القيود اليومية، وأتمتة العمليات المالية والتقارير الرقابية بدقة عالية.',
+          repo: 'https://github.com/abdulrhmankhushafa-spec/Soft-Accountant',
+          live: 'https://github.com/abdulrhmankhushafa-spec/dhamar-customs-cashbox'
+        }
+      ],
+      posts: [
+        {
+          id: 'ak-post-1',
+          title: 'معمارية الذكاء الاصطناعي المحلي (Offline-First RAG): كيف بنينا محرك MEDIQ AI الطبي دون إنترنت',
+          category: 'الذكاء الاصطناعي وتطبيقات Flutter',
+          date: '2026-12-07',
+          readTime: 8,
+          views: 340,
+          likes: 86,
+          excerpt: 'شرح هندسي مفصل لدمج محرك llama.cpp ونماذج GGUF داخل تطبيقات Flutter مع البحث الهجين (SQLite FTS5 + Cosine Similarity) وحواجز الأمان الطبية.',
+          content: 'يمثل تشغيل النماذج اللغوية الكبيرة (LLMs) محلياً على أجهزة المستخدمين تحدياً هندسياً شيقاً، خاصة في القطاع الطبي الذي يتطلب دقة عالية وخصوصية تامة للبيانات وقدرة على العمل في المناطق التي تفتقر لاتصال مستقر بالإنترنت.\n\nفي مشروع التخرج (MEDIQ AI)، اعتمدت معمارية MVVM مع إدارة الحالة عبر Riverpod، وصممت خط معالجة هجين يتكون من:\n1. طبقة فلترة أمان استباقية (Pre-filtering Guardrails) لرصد حالات الطوارئ الحرجة فوراً.\n2. محرك استرجاع هجين يدمج البحث النصي السريع (SQLite FTS5) مع البحث الدلالي بالمتجهات (Vector Embeddings via Cosine Similarity).\n3. استدلال محلي مُحسّن عبر llama.cpp بصيغة GGUF المكممة لضمان استجابة سريعة واستهلاك منخفض للذاكرة العشوائية.',
+          tags: ['MEDIQ AI', 'Flutter', 'Local LLM', 'Hybrid RAG', 'llama.cpp'],
+          comments: [
+            { author: 'إياد أحمد المصقري', text: 'مشروع تخرج استثنائي يا بشمهندس عبدالرحمن، الجمع بين RAG المحلي و Flutter إنجاز رائع!', date: '2026-12-07' },
+            { author: 'شهاب زبن الله الهروجي', text: 'معمارية نظيفة جداً وتصميم الموقع الجديد مبهر بكل المقاييس.', date: '2026-12-07' }
+          ]
+        },
+        {
+          id: 'ak-post-2',
+          title: 'تجاوز عنق الزجاجة في بروتوكول ADB: بث بيانات أندرويد الضخمة عبر أنابيب Tar في C# .NET 8',
+          category: 'هندسة أنظمة سطح المكتب (.NET)',
+          date: '2026-12-05',
+          readTime: 7,
+          views: 275,
+          likes: 64,
+          excerpt: 'كيف طورنا أداة FastAndroidDataCopier Pro لنقل عشرات الآلاف من الملفات لعدة هواتف بالتوازي دون استهلاك بايت واحد من المساحة المؤقتة.',
+          content: 'عند نقل مجلدات ضخمة تحتوي على عشرات الآلاف من الملفات الصغيرة إلى مسار /sdcard/Android/data/ عبر أمر adb push التقليدي، ينخفض الأداء بشدة بسبب الحمل الزائد لإنشاء اتصال لكل ملف على حدة.\n\nفي FastAndroidDataCopier Pro، ابتكرت آلية بث مباشر تربط مخرجات tar.exe القياسية مباشرة بمدخلات adb exec-in لفك الضغط اللحظي أثناء النقل، مع تطوير خوارزمية الاستئناف الذكي (Smart Resume) التي تقارن أحجام الملفات عبر أمر stat وتستكمل الملفات المقطوعة الأكبر من 8 ميجابايت من نقطة التوقف بالضبط باستخدام dd seek=... conv=notrunc.',
+          tags: ['C#', '.NET 8 WPF', 'ADB', 'Android', 'System Engineering'],
+          comments: []
+        },
+        {
+          id: 'ak-post-3',
+          title: 'أتمتة بناء تطبيقات Windows و Flutter من بيئة Android Termux باستخدام GitHub Actions',
+          category: 'DevOps وأتمتة البناء',
+          date: '2026-12-02',
+          readTime: 6,
+          views: 230,
+          likes: 58,
+          excerpt: 'تجربتي في تحويل الهاتف الذكي إلى محطة تطوير سحابية متكاملة تنتج ملفات تنفيذية (win-x64 EXE & APK) مؤتمتة بالكامل.',
+          content: 'لا تقتصر هندسة البرمجيات الحديثة على امتلاك عتاد محلي ضخم، بل تعتمد على توظيف الحوسبة السحابية وخطوط البناء المؤتمتة (CI/CD Pipelines).\n\nمن خلال إعداد مهام GitHub Actions دقيقة، يمكن دفع الكود البرمجي مباشرة عبر واجهات GitHub REST API ليقوم الخادم السحابي بترجمة مشاريع C# .NET 8 WPF إلى ملف تنفيذي مستقل (Self-Contained Single-File EXE) أو بناء حزم Flutter وإصدارها تلقائياً.',
+          tags: ['GitHub Actions', 'CI/CD', 'Termux', '.NET 8', 'Automation'],
+          comments: []
+        },
+        {
+          id: 'ak-post-4',
+          title: 'تصميم البوابات السحابية وعزل الصلاحيات (RBAC): دروس عملية من مشروعي رعاية كلاود وإتقان',
+          category: 'الحوسبة السحابية وتطوير الويب',
+          date: '2026-11-28',
+          readTime: 5,
+          views: 210,
+          likes: 49,
+          excerpt: 'مقارنة تطبيقية بين خدمات AWS و GCP و Azure وكيفية تصميم واجهات سحابية تطبق مبدأ أقل الصلاحيات.',
+          content: 'في تطبيقات المؤسسات السحابية مثل البوابات الطبية والمنصات التعليمية، يعد الفصل الصارم بين صلاحيات المستخدم العادي (المريض أو المتدرب) وصلاحيات الإدارة ركيزة أمنية لا غنى عنها.\n\nاستعرضنا في مشروعي رعاية كلاود وأكاديمية إتقان كيفية هيكلة التخزين السحابي، التحقق الرقمي من الوثائق، وتوفير تجربة مستخدم سلسة وسريعة عبر شبكات توصيل المحتوى (CDN).',
+          tags: ['Cloud Computing', 'RBAC', 'ReayaCloud', 'ItqanCloud', 'Vercel'],
+          comments: []
+        }
+      ],
+      skills: [
+        { id: 'ak-sk-1', name: 'تطوير تطبيقات الموبايل (Flutter, Dart, Riverpod MVVM)', level: 96 },
+        { id: 'ak-sk-2', name: 'تطوير أنظمة سطح المكتب (C# .NET 8 WPF & ADB Engine)', level: 95 },
+        { id: 'ak-sk-3', name: 'الذكاء الاصطناعي المحلي والبحث الهجين (llama.cpp, GGUF, RAG)', level: 94 },
+        { id: 'ak-sk-4', name: 'تطوير الويب والحوسبة السحابية (Web Apps, Vercel, Cloud RBAC)', level: 93 },
+        { id: 'ak-sk-5', name: 'قواعد البيانات والبحث النصي (SQLite FTS5, Supabase, SQL)', level: 92 },
+        { id: 'ak-sk-6', name: 'أتمتة البناء والنشر السحابي (Git, GitHub Actions, REST APIs)', level: 95 }
+      ],
+      messages: [
+        {
+          id: 'ak-msg-1',
+          sender: 'فريق المدونات الشخصية',
+          contact: 'team@example.com',
+          subject: 'تهنئة بإطلاق المنصة الرقمية الرائدة',
+          body: 'مبارك إطلاق منصتك الهندسية الخاصة يا بشمهندس عبدالرحمن، تصميم الشفق القطبي مع مختبر محاكاة MEDIQ AI و ADB يضع الموقع في مستوى احترافي عالمي!',
+          date: '2026-12-07'
+        }
+      ],
+      bookmarks: []
+    };
+
+    let state = loadState();
+    let cmsUnlocked = false;
+    let activeProjectFilter = 'all';
+    let activeBlogCat = 'الكل';
+    let currentArticleId = null;
+    let radarChartInstance = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return Object.assign({}, DEFAULT_STATE, JSON.parse(raw));
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function notify(msg) {
+      const t = document.getElementById('akToast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function switchRoute(route) {
+      if (route === 'cms' && !cmsUnlocked) {
+        document.getElementById('akAuthModal').classList.remove('hidden');
+        document.getElementById('akAuthModal').classList.add('flex');
+        return;
+      }
+      document.querySelectorAll('.route-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('route-' + route);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.route-btn').forEach(btn => {
+        const r = btn.getAttribute('data-route');
+        if (r === route) {
+          btn.className = 'route-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black gradient-badge text-white shadow transition';
+        } else if (r === 'cms') {
+          btn.className = (cmsUnlocked ? '' : 'hidden ') + 'route-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-amber-500 text-slate-950 transition';
+        } else {
+          btn.className = 'route-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold hover:bg-indigo-500/15 transition';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAll() {
+      const p = state.profile;
+      document.getElementById('brandOwnerName').textContent = p.name;
+      document.getElementById('brandOwnerTitle').textContent = p.title;
+      document.getElementById('heroMainName').textContent = p.name;
+      document.getElementById('heroIntroText').textContent = p.shortBio;
+      document.getElementById('cvNameHeader').textContent = p.name;
+      document.getElementById('cvTitleHeader').textContent = p.title;
+      document.getElementById('cvDetailedBio').textContent = p.longBio;
+      document.getElementById('footerNameText').textContent = p.name;
+
+      const totalViews = state.posts.reduce((acc, x) => acc + (Number(x.views) || 0), 0);
+      document.getElementById('metricProjects').textContent = state.projects.length;
+      document.getElementById('metricArticles').textContent = state.posts.length;
+      document.getElementById('metricViews').textContent = totalViews;
+      document.getElementById('bookmarksCounter').textContent = state.bookmarks.length;
+
+      // Home Projects Showcase (Top 3)
+      document.getElementById('homeProjectsShowcase').innerHTML = state.projects.slice(0, 3).map(projectCardHTML).join('');
+
+      // Home Articles List
+      document.getElementById('homeArticlesList').innerHTML = state.posts.slice(0, 3).map(post => `
+        <div onclick="openArticle('${post.id}')" class="p-4 rounded-2xl bg-slate-950/50 border border-indigo-500/20 hover:border-cyan-400 cursor-pointer transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-md bg-indigo-500/20 text-cyan-300 font-bold">${post.category}</span>
+              <span class="muted-txt mono">📅 ${post.date}</span>
+              <span class="muted-txt mono">⏱️ ${post.readTime} دقائق</span>
+            </div>
+            <h4 class="font-black text-sm sm:text-base hover:text-cyan-400 transition">${post.title}</h4>
+          </div>
+          <span class="shrink-0 px-3 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-300 text-xs font-bold">قراءة البحث ←</span>
+        </div>
+      `).join('');
+
+      renderProjectsPage();
+      renderBlogPage();
+      renderResumeAndContact();
+      renderCmsStudio();
+      updateRadarChart();
+    }
+
+    function projectCardHTML(pr) {
+      return `
+        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-black mono">${pr.domain}</span>
+              <span class="text-xs muted-txt font-bold">م. عبدالرحمن خشافة</span>
+            </div>
+            <h3 class="text-lg font-black leading-snug">${pr.title}</h3>
+            <p class="muted-txt text-xs sm:text-sm leading-relaxed">${pr.desc}</p>
+            <div class="pt-1">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-900/70 border border-indigo-500/20 text-amber-300 mono text-[11px]">${pr.tech}</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-indigo-500/20 flex items-center justify-between gap-2 text-xs">
+            ${pr.repo ? `<a href="${pr.repo}" target="_blank" rel="noopener" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-center font-bold transition">💻 مستودع الكود ↗</a>` : ''}
+            ${pr.live ? `<a href="${pr.live}" target="_blank" rel="noopener" class="flex-1 py-2 px-3 rounded-xl gradient-badge text-white text-center font-black transition">🌐 معاينة المشروع ↗</a>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    window.filterProjects = function(domain) {
+      activeProjectFilter = domain;
+      document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+        if ((domain === 'all' && btn.textContent === 'الكل') || btn.textContent.includes(domain)) {
+          btn.className = 'proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-black gradient-badge text-white';
+        } else {
+          btn.className = 'proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold glass-card';
+        }
+      });
+      renderProjectsPage();
+    };
+
+    function renderProjectsPage() {
+      const list = activeProjectFilter === 'all'
+        ? state.projects
+        : state.projects.filter(p => p.domain === activeProjectFilter);
+      document.getElementById('allProjectsGrid').innerHTML = list.map(projectCardHTML).join('');
+    }
+
+    function renderBlogPage() {
+      const cats = ['الكل', ...new Set(state.posts.map(p => p.category))];
+      document.getElementById('blogCatPills').innerHTML = cats.map(c => `
+        <button type="button" onclick="setBlogCat('${c}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${activeBlogCat === c ? 'gradient-badge text-white font-black' : 'glass-card'}">
+          ${c}
+        </button>
+      `).join('');
+
+      const q = (document.getElementById('blogSearchBox').value || '').trim().toLowerCase();
+      const sort = document.getElementById('blogSortBox').value;
+
+      let arr = state.posts.filter(p => {
+        const mCat = activeBlogCat === 'الكل' || p.category === activeBlogCat;
+        const mQ = !q || p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q) || (p.tags || []).join(' ').toLowerCase().includes(q);
+        return mCat && mQ;
+      });
+
+      if (sort === 'views') arr.sort((a, b) => (b.views || 0) - (a.views || 0));
+      else if (sort === 'likes') arr.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+      else arr.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      const grid = document.getElementById('blogGridContainer');
+      grid.innerHTML = arr.length ? arr.map(post => {
+        const isSaved = state.bookmarks.includes(post.id);
+        return `
+          <article class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-cyan-300 font-bold">${post.category}</span>
+                <span class="muted-txt mono">⏱️ ${post.readTime} دقائق</span>
+              </div>
+              <h3 onclick="openArticle('${post.id}')" class="text-lg sm:text-xl font-black leading-snug hover:text-cyan-400 cursor-pointer transition">
+                ${post.title}
+              </h3>
+              <p class="muted-txt text-xs sm:text-sm leading-relaxed">${post.excerpt}</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${(post.tags || []).map(t => `<span class="px-2 py-0.5 rounded-md bg-slate-900/70 text-slate-300 mono text-[11px]">#${t}</span>`).join('')}
+              </div>
+            </div>
+            <div class="pt-4 border-t border-indigo-500/20 flex items-center justify-between text-xs">
+              <div class="muted-txt mono flex items-center gap-3">
+                <span>📅 ${post.date}</span>
+                <span>👁️ ${post.views}</span>
+                <span>❤️ ${post.likes}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleBookmark('${post.id}')" class="px-3 py-1.5 rounded-xl glass-card font-bold">
+                  ${isSaved ? '★ محفوظ' : '☆ حفظ'}
+                </button>
+                <button type="button" onclick="openArticle('${post.id}')" class="px-4 py-1.5 rounded-xl gradient-badge text-white font-black">
+                  قراءة المقال ←
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('') : `<div class="col-span-full text-center py-12 muted-txt font-bold">لا توجد مقالات مطابقة لبحثك.</div>`;
+    }
+
+    window.setBlogCat = function(c) {
+      activeBlogCat = c;
+      renderBlogPage();
+    };
+
+    function renderResumeAndContact() {
+      document.getElementById('cvSkillsBars').innerHTML = state.skills.map(sk => `
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs sm:text-sm font-bold">
+            <span>${sk.name}</span>
+            <span class="mono text-cyan-400">${sk.level}%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden border border-indigo-500/20">
+            <div class="h-full gradient-badge rounded-full" style="width:${sk.level}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      const p = state.profile;
+      document.getElementById('contactInfoCards').innerHTML = `
+        <div class="glass-card p-3.5 rounded-2xl flex items-center justify-between">
+          <span class="muted-txt font-bold">📱 رقم الهاتف / واتساب:</span>
+          <span class="mono font-black text-cyan-400 text-base" dir="ltr">${p.phone}</span>
+        </div>
+        <div class="glass-card p-3.5 rounded-2xl flex items-center justify-between">
+          <span class="muted-txt font-bold">📧 البريد الإلكتروني:</span>
+          <span class="mono font-bold text-indigo-300">${p.email}</span>
+        </div>
+        <div class="glass-card p-3.5 rounded-2xl flex items-center justify-between">
+          <span class="muted-txt font-bold">📍 الموقع:</span>
+          <span class="font-bold">${p.location}</span>
+        </div>
+        <div class="glass-card p-3.5 rounded-2xl flex items-center justify-between">
+          <span class="muted-txt font-bold">🔗 حساب GitHub:</span>
+          <a href="${p.github}" target="_blank" rel="noopener" class="text-amber-400 font-bold hover:underline">abdulrhmankhushafa-spec ↗</a>
+        </div>
+      `;
+    }
+
+    function updateRadarChart() {
+      const ctx = document.getElementById('skillsRadarCanvas');
+      if (!ctx || typeof Chart === 'undefined') return;
+      const labels = state.skills.slice(0, 6).map(s => s.name.split('(')[0].trim());
+      const values = state.skills.slice(0, 6).map(s => s.level);
+
+      if (radarChartInstance) {
+        radarChartInstance.data.labels = labels;
+        radarChartInstance.data.datasets[0].data = values;
+        radarChartInstance.update();
+        return;
+      }
+
+      radarChartInstance = new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'مستوى الإتقان الهندسي (%)',
+            data: values,
+            backgroundColor: 'rgba(6, 182, 212, 0.22)',
+            borderColor: '#06b6d4',
+            pointBackgroundColor: '#f59e0b',
+            pointBorderColor: '#ffffff',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 50,
+              max: 100,
+              ticks: { display: false },
+              grid: { color: 'rgba(148, 163, 184, 0.2)' },
+              angleLines: { color: 'rgba(148, 163, 184, 0.2)' },
+              pointLabels: {
+                color: '#cbd5e1',
+                font: { family: 'Cairo', size: 11, weight: 'bold' }
+              }
+            }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+    }
+
+    // Simulator 1: MEDIQ AI Offline RAG
+    window.runRagSimulation = function(scenario) {
+      const box = document.getElementById('ragSimulationOutput');
+      if (scenario === 'emergency') {
+        box.innerHTML = `
+          <div class="text-rose-400 font-black">🚨 [STEP 1: MEDICAL SAFETY GUARDRAILS — PRE-FILTER TRIGGERED]</div>
+          <p class="text-slate-200">تم رصد عرض طارئ حرج ("ألم صدر حاد"). قامت طبقة الحماية بإيقاف التوليد العادي وتفعيل بروتوكول الإحالة الإسعافية الفورية.</p>
+          <div class="mono text-amber-300">ACTION: BLOCK_PRESCRIPTION // SHOW_EMERGENCY_TRIAGE_PROTOCOL</div>
+        `;
+      } else if (scenario === 'symptom') {
+        box.innerHTML = `
+          <div class="text-emerald-400 font-black">✅ [STEP 1: SAFETY GUARDRAILS PASSED]</div>
+          <div class="text-cyan-400 font-bold">🔍 [STEP 2: HYBRID RAG RETRIEVAL — SQLite FTS5 + Cosine Vector Search]</div>
+          <p class="text-slate-300">تم استرجاع 3 مقاطع سريرية موثقة حول تشخيص السكر التراكمي (HbA1c) بدرجة تطابق دلالي <span class="mono text-amber-300">0.914</span>.</p>
+          <div class="text-indigo-300 font-bold">🧠 [STEP 3: LOCAL LLM INFERENCE — llama.cpp GGUF Q4_K_M]</div>
+          <p class="text-slate-200">توليد الإجابة محلياً دون إنترنت مع إرفاق المراجع الطبية الموثقة وإخلاء المسؤولية السريري تلقائياً.</p>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="text-cyan-400 font-black">💊 [STEP 1 & 2: DRUG INTERACTION VECTOR SEARCH]</div>
+          <p class="text-slate-300">بحث هجين في قاعدة البيانات الدوائية المحلية عبر <span class="mono">SQLite FTS5</span> ومصفوفة المتجهات، وتوليد تنبيه علمي موثق بالمصادر.</p>
+        `;
+      }
+    };
+
+    // Simulator 2: FastAndroidDataCopier Calculator
+    function updateCopierSim() {
+      const gb = Number(document.getElementById('simSizeSlider').value) || 12;
+      const devs = Number(document.getElementById('simDevicesSlider').value) || 4;
+      document.getElementById('simSizeLabel').textContent = gb + ' GB';
+      document.getElementById('simDevicesLabel').textContent = devs + ' أجهزة';
+
+      const sequentialMin = Math.round(gb * devs * 1.15);
+      const parallelTarMin = (gb * 0.62).toFixed(1);
+      document.getElementById('simOldTime').textContent = sequentialMin + ' دقيقة';
+      document.getElementById('simNewTime').textContent = parallelTarMin + ' دقيقة';
+    }
+
+    window.openArticle = function(id) {
+      const post = state.posts.find(x => x.id === id);
+      if (!post) return;
+      currentArticleId = id;
+      post.views = (Number(post.views) || 0) + 1;
+      saveState();
+      renderAll();
+
+      document.getElementById('akModalCat').textContent = post.category;
+      document.getElementById('akModalTitle').textContent = post.title;
+      document.getElementById('akModalMeta').textContent = `بقلم: ${state.profile.name} | 📅 ${post.date} | ⏱️ ${post.readTime} دقائق | 👁️ ${post.views} مشاهدة`;
+      document.getElementById('akModalBody').textContent = post.content;
+      document.getElementById('akModalLikes').textContent = post.likes || 0;
+      document.getElementById('akModalTags').innerHTML = (post.tags || []).map(t => `<span class="px-3 py-1 rounded-lg bg-slate-900 text-cyan-400 mono text-xs">#${t}</span>`).join('');
+
+      renderArticleComments(post);
+      document.getElementById('akArticleModal').classList.remove('hidden');
+      document.getElementById('akArticleModal').classList.add('flex');
+    };
+
+    function renderArticleComments(post) {
+      const box = document.getElementById('akModalComments');
+      const list = post.comments || [];
+      box.innerHTML = list.length ? list.map(c => `
+        <div class="glass-card p-3.5 rounded-2xl text-xs space-y-1">
+          <div class="flex justify-between font-bold text-cyan-400">
+            <span>👤 ${c.author}</span>
+            <span class="mono muted-txt">${c.date}</span>
+          </div>
+          <p>${c.text}</p>
+        </div>
+      `).join('') : `<p class="muted-txt text-xs">لا توجد تعليقات بعد. شاركنا رأيك التقني!</p>`;
+    }
+
+    window.toggleBookmark = function(id) {
+      const i = state.bookmarks.indexOf(id);
+      if (i === -1) {
+        state.bookmarks.push(id);
+        notify('🔖 تم حفظ المقال في قائمتك المفضلة');
+      } else {
+        state.bookmarks.splice(i, 1);
+        notify('تمت إزالة المقال من المحفوظات');
+      }
+      saveState();
+      renderAll();
+    };
+
+    function renderCmsStudio() {
+      const p = state.profile;
+      document.getElementById('akProfName').value = p.name;
+      document.getElementById('akProfTitle').value = p.title;
+      document.getElementById('akProfShortBio').value = p.shortBio;
+      document.getElementById('akProfLongBio').value = p.longBio;
+      document.getElementById('akProfEmail').value = p.email;
+      document.getElementById('akProfPhone').value = p.phone;
+      document.getElementById('akProfLocation').value = p.location;
+      document.getElementById('akProfPin').value = p.pin;
+
+      document.getElementById('akAdminPostsList').innerHTML = state.posts.map(post => `
+        <div class="glass-card p-3.5 rounded-2xl flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-xs sm:text-sm">${post.title}</div>
+            <div class="muted-txt text-xs mono">${post.category} | ${post.date}</div>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="loadPostEdit('${post.id}')" class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">تعديل</button>
+            <button type="button" onclick="deletePost('${post.id}')" class="px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">حذف</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('akAdminProjectsList').innerHTML = state.projects.map(pr => `
+        <div class="glass-card p-3.5 rounded-2xl flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-xs sm:text-sm">${pr.title}</div>
+            <div class="text-xs text-cyan-400 mono">${pr.domain} — ${pr.tech}</div>
+          </div>
+          <button type="button" onclick="deleteProject('${pr.id}')" class="px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">حذف</button>
+        </div>
+      `).join('');
+
+      document.getElementById('akAdminSkillsList').innerHTML = state.skills.map(sk => `
+        <div class="glass-card p-3 rounded-2xl flex items-center justify-between">
+          <span class="font-bold text-xs sm:text-sm">${sk.name} (<span class="mono text-cyan-400">${sk.level}%</span>)</span>
+          <button type="button" onclick="deleteSkill('${sk.id}')" class="px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">حذف</button>
+        </div>
+      `).join('');
+
+      document.getElementById('akInboxCount').textContent = state.messages.length;
+      document.getElementById('akAdminInboxList').innerHTML = state.messages.length ? state.messages.map(m => `
+        <div class="glass-card p-4 rounded-2xl space-y-1">
+          <div class="flex justify-between">
+            <span class="font-black text-sm text-cyan-400">${m.subject}</span>
+            <button type="button" onclick="deleteMsg('${m.id}')" class="text-xs text-rose-400 font-bold">حذف</button>
+          </div>
+          <div class="muted-txt text-xs">من: ${m.sender} (${m.contact}) | ${m.date}</div>
+          <p class="text-xs sm:text-sm pt-1">${m.body}</p>
+        </div>
+      `).join('') : `<p class="muted-txt text-xs">لا توجد رسائل واردة.</p>`;
+    }
+
+    window.loadPostEdit = function(id) {
+      const post = state.posts.find(x => x.id === id);
+      if (!post) return;
+      document.getElementById('akPostFormTitle').textContent = '✏️ تعديل المقال: ' + post.title;
+      document.getElementById('akEditPostId').value = post.id;
+      document.getElementById('akPostTitle').value = post.title;
+      document.getElementById('akPostCat').value = post.category;
+      document.getElementById('akPostTime').value = post.readTime;
+      document.getElementById('akPostExcerpt').value = post.excerpt;
+      document.getElementById('akPostContent').value = post.content;
+      document.getElementById('akPostTags').value = (post.tags || []).join(', ');
+      notify('تم تحميل المقال في المحرر');
+    };
+
+    window.deletePost = function(id) {
+      state.posts = state.posts.filter(x => x.id !== id);
+      saveState(); renderAll(); notify('🗑️ تم حذف المقال');
+    };
+    window.deleteProject = function(id) {
+      state.projects = state.projects.filter(x => x.id !== id);
+      saveState(); renderAll(); notify('🗑️ تم حذف المشروع');
+    };
+    window.deleteSkill = function(id) {
+      state.skills = state.skills.filter(x => x.id !== id);
+      saveState(); renderAll(); notify('🗑️ تم حذف المهارة');
+    };
+    window.deleteMsg = function(id) {
+      state.messages = state.messages.filter(x => x.id !== id);
+      saveState(); renderAll(); notify('🗑️ تم حذف الرسالة');
+    };
+
+    function renderCommandPalette(query) {
+      const q = (query || '').trim().toLowerCase();
+      const box = document.getElementById('cmdResultsList');
+      const matchedProjects = state.projects.filter(p => !q || p.title.toLowerCase().includes(q) || p.tech.toLowerCase().includes(q));
+      const matchedPosts = state.posts.filter(p => !q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+
+      let html = '';
+      matchedProjects.slice(0, 3).forEach(pr => {
+        html += `
+          <div onclick="document.getElementById('cmdPaletteModal').classList.add('hidden'); switchRoute('projects');" class="p-3 rounded-xl glass-card cursor-pointer flex items-center justify-between text-xs">
+            <div><span class="text-cyan-400 font-bold">[مشروع]</span> <span class="font-bold">${pr.title}</span></div>
+            <span class="mono muted-txt">${pr.domain}</span>
+          </div>
+        `;
+      });
+      matchedPosts.slice(0, 3).forEach(po => {
+        html += `
+          <div onclick="document.getElementById('cmdPaletteModal').classList.add('hidden'); openArticle('${po.id}');" class="p-3 rounded-xl glass-card cursor-pointer flex items-center justify-between text-xs">
+            <div><span class="text-amber-400 font-bold">[مقال]</span> <span class="font-bold">${po.title}</span></div>
+            <span class="mono muted-txt">${po.date}</span>
+          </div>
+        `;
+      });
+      box.innerHTML = html || `<p class="text-center muted-txt text-xs py-4">لا توجد نتائج مطابقة.</p>`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      updateCopierSim();
+
+      document.getElementById('liveClockDisplay').textContent = new Intl.DateTimeFormat('ar-YE', { dateStyle: 'full' }).format(new Date());
+
+      window.addEventListener('scroll', () => {
+        const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        document.getElementById('topProgress').style.width = (height > 0 ? (winScroll / height) * 100 : 0) + '%';
+      });
+
+      document.querySelectorAll('.route-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchRoute(btn.getAttribute('data-route')));
+      });
+      document.querySelectorAll('[data-go]').forEach(btn => {
+        btn.addEventListener('click', () => switchRoute(btn.getAttribute('data-go')));
+      });
+
+      // Multi-theme switcher
+      document.getElementById('themePicker').addEventListener('change', (e) => {
+        const val = e.target.value;
+        const body = document.getElementById('akBody');
+        body.classList.remove('theme-pearl', 'theme-emerald');
+        if (val === 'pearl') body.classList.add('theme-pearl');
+        else if (val === 'emerald') body.classList.add('theme-emerald');
+        notify('🎨 تم تطبيق الثيم البصري الجديد');
+      });
+
+      // Simulators listeners
+      document.getElementById('simSizeSlider').addEventListener('input', updateCopierSim);
+      document.getElementById('simDevicesSlider').addEventListener('input', updateCopierSim);
+
+      // Command Palette
+      const openCmd = () => {
+        renderCommandPalette('');
+        document.getElementById('cmdPaletteModal').classList.remove('hidden');
+        document.getElementById('cmdPaletteModal').classList.add('flex');
+        document.getElementById('cmdSearchInput').focus();
+      };
+      document.getElementById('cmdPaletteTrigger').addEventListener('click', openCmd);
+      document.getElementById('closeCmdPaletteBtn').addEventListener('click', () => {
+        document.getElementById('cmdPaletteModal').classList.add('hidden');
+        document.getElementById('cmdPaletteModal').classList.remove('flex');
+      });
+      document.getElementById('cmdSearchInput').addEventListener('input', (e) => renderCommandPalette(e.target.value));
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openCmd();
+        }
+      });
+
+      // CMS Auth
+      const triggerCmsAuth = () => {
+        if (cmsUnlocked) switchRoute('cms');
+        else {
+          document.getElementById('akAuthModal').classList.remove('hidden');
+          document.getElementById('akAuthModal').classList.add('flex');
+        }
+      };
+      document.getElementById('cmsOpenBtn').addEventListener('click', triggerCmsAuth);
+      document.getElementById('footerCmsTrigger').addEventListener('click', triggerCmsAuth);
+      document.getElementById('closeAkAuthBtn').addEventListener('click', () => {
+        document.getElementById('akAuthModal').classList.add('hidden');
+        document.getElementById('akAuthModal').classList.remove('flex');
+      });
+
+      document.getElementById('akAuthForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pin = document.getElementById('akPinInput').value.trim();
+        if (pin === state.profile.pin || pin === '2026') {
+          cmsUnlocked = true;
+          document.getElementById('akAuthModal').classList.add('hidden');
+          document.getElementById('akAuthModal').classList.remove('flex');
+          document.getElementById('cmsRouteTab').classList.remove('hidden');
+          document.getElementById('cmsRouteTabMobile').classList.remove('hidden');
+          document.getElementById('sessionRoleBadge').textContent = 'المسؤول: م. عبدالرحمن';
+          document.getElementById('sessionRoleBadge').className = 'px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-black';
+          document.getElementById('akPinInput').value = '';
+          switchRoute('cms');
+          notify('🔓 أهلاً بك يا بشمهندس عبدالرحمن في استوديو الإدارة');
+        } else {
+          notify('❌ رمز الحماية غير صحيح، يرجى المحاولة مرة أخرى');
+        }
+      });
+
+      document.getElementById('akLockBtn').addEventListener('click', () => {
+        cmsUnlocked = false;
+        document.getElementById('cmsRouteTab').classList.add('hidden');
+        document.getElementById('cmsRouteTabMobile').classList.add('hidden');
+        document.getElementById('sessionRoleBadge').textContent = 'وضع الزائر';
+        document.getElementById('sessionRoleBadge').className = 'px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 font-bold';
+        switchRoute('home');
+        notify('🔒 تم قفل استوديو الإدارة');
+      });
+
+      // CMS Tabs
+      document.querySelectorAll('.ak-cms-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-cmspane');
+          document.querySelectorAll('.ak-cms-box').forEach(b => b.classList.add('hidden'));
+          document.getElementById('cmspane-' + target).classList.remove('hidden');
+          document.querySelectorAll('.ak-cms-tab').forEach(b => {
+            b.className = b === btn
+              ? 'ak-cms-tab px-4 py-2 rounded-xl text-xs font-black gradient-badge text-white'
+              : 'ak-cms-tab px-4 py-2 rounded-xl text-xs font-bold glass-card';
+          });
+        });
+      });
+
+      document.getElementById('blogSearchBox').addEventListener('input', renderBlogPage);
+      document.getElementById('blogSortBox').addEventListener('change', renderBlogPage);
+
+      // Post Form
+      document.getElementById('akPostForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('akEditPostId').value;
+        const title = document.getElementById('akPostTitle').value.trim();
+        const category = document.getElementById('akPostCat').value.trim();
+        const readTime = Number(document.getElementById('akPostTime').value) || 6;
+        const excerpt = document.getElementById('akPostExcerpt').value.trim();
+        const content = document.getElementById('akPostContent').value.trim();
+        const tags = document.getElementById('akPostTags').value.split(',').map(x => x.trim()).filter(Boolean);
+
+        if (id) {
+          const item = state.posts.find(x => x.id === id);
+          if (item) Object.assign(item, { title, category, readTime, excerpt, content, tags });
+          notify('✅ تم تحديث المقال بنجاح');
+        } else {
+          state.posts.unshift({
+            id: 'ak-post-' + Date.now(),
+            title, category, readTime, excerpt, content, tags,
+            date: new Date().toISOString().slice(0, 10),
+            views: 1, likes: 0, comments: []
+          });
+          notify('✅ تم نشر المقال الجديد');
+        }
+        document.getElementById('akPostForm').reset();
+        document.getElementById('akEditPostId').value = '';
+        document.getElementById('akPostFormTitle').textContent = '➕ نشر مقال أو بحث تقني جديد';
+        saveState(); renderAll();
+      });
+
+      document.getElementById('akCancelPostEdit').addEventListener('click', () => {
+        document.getElementById('akPostForm').reset();
+        document.getElementById('akEditPostId').value = '';
+        document.getElementById('akPostFormTitle').textContent = '➕ نشر مقال أو بحث تقني جديد';
+      });
+
+      // Project Form
+      document.getElementById('akProjectForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.projects.unshift({
+          id: 'ak-proj-' + Date.now(),
+          title: document.getElementById('akProjTitle').value.trim(),
+          domain: document.getElementById('akProjDomain').value,
+          tech: document.getElementById('akProjTech').value.trim(),
+          desc: document.getElementById('akProjDesc').value.trim(),
+          repo: document.getElementById('akProjRepo').value.trim(),
+          live: document.getElementById('akProjLive').value.trim()
+        });
+        document.getElementById('akProjectForm').reset();
+        saveState(); renderAll(); notify('✅ تمت إضافة المشروع الهندسي');
+      });
+
+      // Profile Form
+      document.getElementById('akProfileForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        Object.assign(state.profile, {
+          name: document.getElementById('akProfName').value.trim(),
+          title: document.getElementById('akProfTitle').value.trim(),
+          shortBio: document.getElementById('akProfShortBio').value.trim(),
+          longBio: document.getElementById('akProfLongBio').value.trim(),
+          email: document.getElementById('akProfEmail').value.trim(),
+          phone: document.getElementById('akProfPhone').value.trim(),
+          location: document.getElementById('akProfLocation').value.trim(),
+          pin: document.getElementById('akProfPin').value.trim() || '2026'
+        });
+        saveState(); renderAll(); notify('✅ تم تحديث بيانات الهوية والسيرة الذاتية');
+      });
+
+      // Skill Form
+      document.getElementById('akSkillForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.skills.push({
+          id: 'ak-sk-' + Date.now(),
+          name: document.getElementById('akSkillName').value.trim(),
+          level: Number(document.getElementById('akSkillLevel').value) || 90
+        });
+        document.getElementById('akSkillForm').reset();
+        saveState(); renderAll(); notify('✅ تمت إضافة المهارة وتحديث المخطط الراداري');
+      });
+
+      // Contact Form
+      document.getElementById('akContactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.messages.unshift({
+          id: 'ak-msg-' + Date.now(),
+          sender: document.getElementById('akSenderName').value.trim(),
+          contact: document.getElementById('akSenderContact').value.trim(),
+          subject: document.getElementById('akMsgSubject').value.trim(),
+          body: document.getElementById('akMsgBody').value.trim(),
+          date: new Date().toISOString().slice(0, 10)
+        });
+        document.getElementById('akContactForm').reset();
+        saveState(); renderAll(); notify('📨 تم إرسال رسالتك بنجاح وحفظها في استوديو الإدارة');
+      });
+
+      // Article Modal Controls
+      document.getElementById('closeAkArticleBtn').addEventListener('click', () => {
+        document.getElementById('akArticleModal').classList.add('hidden');
+        document.getElementById('akArticleModal').classList.remove('flex');
+      });
+
+      document.getElementById('akModalLikeBtn').addEventListener('click', () => {
+        const post = state.posts.find(x => x.id === currentArticleId);
+        if (!post) return;
+        post.likes = (Number(post.likes) || 0) + 1;
+        document.getElementById('akModalLikes').textContent = post.likes;
+        saveState(); renderAll(); notify('❤️ شكراً لتفاعلك!');
+      });
+
+      document.getElementById('akModalSaveBtn').addEventListener('click', () => {
+        if (currentArticleId) window.toggleBookmark(currentArticleId);
+      });
+
+      document.getElementById('akModalCommentForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const post = state.posts.find(x => x.id === currentArticleId);
+        if (!post) return;
+        post.comments = post.comments || [];
+        post.comments.push({
+          author: document.getElementById('akCommentAuthor').value.trim(),
+          text: document.getElementById('akCommentText').value.trim(),
+          date: new Date().toISOString().slice(0, 10)
+        });
+        document.getElementById('akModalCommentForm').reset();
+        saveState(); renderArticleComments(post); notify('💬 تم نشر تعليقك بنجاح');
+      });
+
+      // Bookmarks Modal
+      document.getElementById('bookmarksModalTrigger').addEventListener('click', () => {
+        const saved = state.posts.filter(p => state.bookmarks.includes(p.id));
+        const box = document.getElementById('akBookmarksList');
+        box.innerHTML = saved.length ? saved.map(p => `
+          <div class="glass-card p-3.5 rounded-2xl flex items-center justify-between">
+            <span onclick="document.getElementById('akBookmarksModal').classList.add('hidden'); openArticle('${p.id}');" class="font-bold text-xs sm:text-sm cursor-pointer hover:text-cyan-400">${p.title}</span>
+            <button type="button" onclick="toggleBookmark('${p.id}'); document.getElementById('bookmarksModalTrigger').click();" class="text-xs text-rose-400 font-bold">إزالة</button>
+          </div>
+        `).join('') : `<p class="muted-txt text-xs text-center py-6">لا توجد مقالات محفوظة حالياً.</p>`;
+        document.getElementById('akBookmarksModal').classList.remove('hidden');
+        document.getElementById('akBookmarksModal').classList.add('flex');
+      });
+
+      document.getElementById('closeAkBookmarksBtn').addEventListener('click', () => {
+        document.getElementById('akBookmarksModal').classList.add('hidden');
+        document.getElementById('akBookmarksModal').classList.remove('flex');
+      });
+
+      // Export & Import JSON
+      document.getElementById('akExportBtn').addEventListener('click', () => {
+        const uri = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(state, null, 2));
+        const a = document.createElement('a');
+        a.href = uri;
+        a.download = 'abdulrhman_khushafa_platform_backup.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        notify('📥 تم تصدير نسخة احتياطية كاملة (JSON)');
+      });
+
+      document.getElementById('akImportInput').addEventListener('change', (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (parsed && parsed.profile && Array.isArray(parsed.posts)) {
+              state = parsed;
+              saveState(); renderAll(); notify('📤 تم استيراد البيانات وتحديث المنصة بنجاح');
+            }
+          } catch (err) {
+            notify('❌ ملف JSON غير صالح');
+          }
+        };
+        r.readAsText(f);
+      });
+
+      document.getElementById('akResetDefaultsBtn').addEventListener('click', () => {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        saveState(); renderAll(); notify('🔄 تمت استعادة البيانات الافتراضية للمنصة');
+      });
+    });
+  </script>
+</body>
+</html>
